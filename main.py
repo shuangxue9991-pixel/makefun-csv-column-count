@@ -17,7 +17,7 @@ def count_fields(line):
 def main():
     input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    names = [name for name in os.listdir(input_dir) if name.endswith(".in")]
+    names = sorted(name for name in os.listdir(input_dir) if name.endswith(".in"))
     name = names[0]
     with open(os.path.join(input_dir, name), "rb") as handle:
         data = handle.read()
